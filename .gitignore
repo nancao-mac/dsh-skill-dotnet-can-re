@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+*.tgz
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# 本地/工具输出
+us.txt
+all.txt
+il.txt
+frames.txt
+*.trc
+*.log
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

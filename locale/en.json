@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CAN tool reverse engineering",
+    "description": "Adds a CAN tool reverse engineering page to the sidebar and ships the matching skill: turn a .NET OEM diagnostic EXE into implementable CAN/UDS frames (string recon, IL dump, frame rebuild), with a worked factory-channel case.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CAN 工具逆向",
+    "description": "左侧栏新增「CAN 工具逆向」页，并内置同名技能：把只有 EXE 的 .NET 诊断工具还原成可实现的 CAN/UDS 帧（字符串侦察 → IL → 复原帧），附 OEM 工厂通道实战复盘。",
+    "detail": "docs/DETAIL.md"
+  }
+}

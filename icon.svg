@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CAN tool reverse engineering">
+  <rect width="64" height="64" rx="14" fill="#102A43"/>
+  <path d="M14 22h36M14 22v20M50 22v20" fill="none" stroke="#2CB1BC" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="22" cy="42" r="4" fill="#F0B429"/>
+  <circle cx="32" cy="42" r="4" fill="#F0B429" opacity="0.75"/>
+  <circle cx="42" cy="42" r="4" fill="#F0B429" opacity="0.5"/>
+  <path d="M26 14l6-6 6 6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 8v10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>
