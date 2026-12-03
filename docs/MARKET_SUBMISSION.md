@@ -29,7 +29,7 @@ https://github.com/nancao-mac/dsh-skill-dotnet-can-re
 ```
 给 DSH 增加一个 dotnet-can-re 技能和同名侧边栏页面：把只有 EXE、没有协议文档的 .NET CAN/UDS 诊断工具（如某 OEM 诊断工具）逆向成可实现的帧格式 —— 字符串侦察 → 导出 IL → 定位方法 → 复原 CAN 帧，并与 .trc 抓包交叉验证。
 
-内置 OEM 工厂私有通道的完整复盘：进入/退出握手帧（FA 45 39 52 72 57 3E 29 / FB 3A 63 7D 35 5A 27 40）、0x0317 车辆类型、0x0312 零件号、多帧应答解析规则，以及 5 个可复用脚本（字符串堆导出、IL 反汇编、帧复原、.trc 解码、bundle 校验）。
+内置 OEM 工厂私有通道的完整复盘：进入/退出握手帧（AA BB CC DD EE FF 00 11 / 11 00 FF EE DD CC BB AA）、0x03A1 车辆类型、0x03A2 零件号、多帧应答解析规则，以及 5 个可复用脚本（字符串堆导出、IL 反汇编、帧复原、.trc 解码、bundle 校验）。
 
 适用于任何 .NET 程序集的 OEM 诊断工具；原生 C/C++ 或加壳程序会明确提示改用 IDA/Ghidra。仅做只读互操作分析。
 ```

@@ -41,7 +41,7 @@ window.__ModuleLoader__.load({
           },
           {
             title: '移植进自己的工程',
-            text: '按 dotnet-can-re 的移植检查表，把 0x0317 写车型 / 0x0312 读零件号实现到我的工程里，并补一版帧级回归测试。',
+            text: '按 dotnet-can-re 的移植检查表，把 0x03A1 写车型 / 0x03A2 读零件号实现到我的工程里，并补一版帧级回归测试。',
           },
         ],
         flowTitle: '四步流程',
@@ -71,10 +71,10 @@ window.__ModuleLoader__.load({
         verifyLabel: '交叉验证（可选）',
         verifyCmd: 'python scripts\\trc_uds_decode.py trace.trc --did F1CB',
         verifyDesc:
-          '私有通道不走 ISO-TP，脚本不识别时直接在 .trc 里搜字节：Select-String -Path trace.trc -Pattern "11 A2 02 03 17"',
+          '私有通道不走 ISO-TP，脚本不识别时直接在 .trc 里搜字节：Select-String -Path trace.trc -Pattern "11 A2 02 03 A1"',
         rulesTitle: '五条硬结论',
         rules: [
-          '帧里只由常量拼成的部分能自动复原；载荷来自输入的，要回读 IL 里的转换函数（例如 string_to_Hex("3907") → 39 07，是 HEX 文本，不是十进制或 BCD）。',
+          '帧里只由常量拼成的部分能自动复原；载荷来自输入的，要回读 IL 里的转换函数（例如 string_to_Hex("3413") → 34 13，是 HEX 文本，不是十进制或 BCD）。',
           '私有通道常常没有 ISO-TP：固定 8 字节，<帧号> <服务> <len> … 自带头长度，首帧与续帧的数据起点不同。',
           'ECU 会把请求帧原样回显在应答 ID 上，必须过滤，否则把回声当应答。',
           '少一步前置握手（进入工厂模式/扩展会话）时，ECU 往往回「空应答」，极易被误读成全 0。',
@@ -85,7 +85,7 @@ window.__ModuleLoader__.load({
         channelLabel: '通道',
         channelHead: ['项目', '取值'],
         channel: [
-          ['请求 / 应答 ID', '0x77A / 0x77B'],
+          ['请求 / 应答 ID', '0x700 / 0x701'],
           ['链路层', '无 ISO-TP，固定 8 字节经典 CAN'],
           ['请求格式', '11 <服务> <len> <载荷…> 00…'],
           ['应答格式', '<帧号> <服务> <len> <seq> <id_hi> <id_lo> <数据…>'],
@@ -93,19 +93,19 @@ window.__ModuleLoader__.load({
         framesLabel: '服务与帧',
         framesHead: ['动作', '8 字节帧'],
         frames: [
-          ['进入工厂模式', 'FA 45 39 52 72 57 3E 29'],
-          ['退出工厂模式', 'FB 3A 63 7D 35 5A 27 40'],
+          ['进入工厂模式', 'AA BB CC DD EE FF 00 11'],
+          ['退出工厂模式', '11 00 FF EE DD CC BB AA'],
           ['读参数', '11 A2 02 <id_hi> <id_lo> 00 00 00'],
           ['写参数', '11 A1 04 <id_hi> <id_lo> <b0> <b1> 00'],
         ],
         replyTitle: '应答解析（最容易搞错的一步）',
         replyLines: [
-          '首帧  11 A2 05 00 03 17 39 06   → 数据从第 6 字节开始',
-          '续帧  32 A2 31 34 33 33 30 39   → 数据从第 2 字节开始',
+          '首帧  11 A2 05 00 03 A1 34 12   → 数据从第 6 字节开始',
+          '续帧  32 A2 32 35 30 31 30 31   → 数据从第 2 字节开始',
         ],
         replyNote: 'len = 3 + 数据长度；首帧带 seq 与参数号，续帧没有这两个头。',
         caseNote:
-          '实机验证：读车型 3906 → 写 3907 → 回读 3907；零件号随之变成 27141848（车型→件号由 ECU 内部换算）。标准 UDS 22 F1CB 给出同一零件号，可用来交叉验证。',
+          '实测流程（数值为示例）：读车型 3412 → 写 3413 → 回读 3413；零件号随之变成 20250202（车型→件号由 ECU 内部换算）。标准 UDS 22 F1CB 给出同一零件号，可用来交叉验证。',
         scriptsTitle: '随插件交付的脚本',
         scriptsHead: ['脚本', '作用'],
         scripts: [
@@ -142,7 +142,7 @@ window.__ModuleLoader__.load({
           },
           {
             title: 'Port it into my project',
-            text: 'Using the porting checklist in dotnet-can-re, implement write 0x0317 and read 0x0312 in my project and add a frame-level regression test.',
+            text: 'Using the porting checklist in dotnet-can-re, implement write 0x03A1 and read 0x03A2 in my project and add a frame-level regression test.',
           },
         ],
         flowTitle: 'Four steps',
@@ -172,10 +172,10 @@ window.__ModuleLoader__.load({
         verifyLabel: 'Cross-check (optional)',
         verifyCmd: 'python scripts\\trc_uds_decode.py trace.trc --did F1CB',
         verifyDesc:
-          'A private channel skips ISO-TP; when the script cannot decode it, search the .trc for raw bytes: Select-String -Path trace.trc -Pattern "11 A2 02 03 17"',
+          'A private channel skips ISO-TP; when the script cannot decode it, search the .trc for raw bytes: Select-String -Path trace.trc -Pattern "11 A2 02 03 A1"',
         rulesTitle: 'Five hard-won findings',
         rules: [
-          'Only frame parts built from constants rebuild automatically. When the payload comes from input, read the IL conversion: string_to_Hex("3907") → 39 07 is HEX text, not decimal or BCD.',
+          'Only frame parts built from constants rebuild automatically. When the payload comes from input, read the IL conversion: string_to_Hex("3413") → 34 13 is HEX text, not decimal or BCD.',
           'Private channels often skip ISO-TP: fixed 8 bytes, <frame no> <service> <len> … with their own length header, and the data start differs between the first and the continuation frame.',
           'An ECU echoes the request on the reply ID — filter it, or the echo is read as the answer.',
           'Without the prerequisite handshake (factory mode, extended session) the ECU answers empty, which is easily misread as all zeros.',
@@ -186,7 +186,7 @@ window.__ModuleLoader__.load({
         channelLabel: 'Channel',
         channelHead: ['Item', 'Value'],
         channel: [
-          ['Request / reply ID', '0x77A / 0x77B'],
+          ['Request / reply ID', '0x700 / 0x701'],
           ['Link layer', 'No ISO-TP; fixed 8-byte classic CAN'],
           ['Request', '11 <service> <len> <payload…> 00…'],
           ['Reply', '<frame no> <service> <len> <seq> <id_hi> <id_lo> <data…>'],
@@ -194,19 +194,19 @@ window.__ModuleLoader__.load({
         framesLabel: 'Services and frames',
         framesHead: ['Action', '8-byte frame'],
         frames: [
-          ['Enter factory mode', 'FA 45 39 52 72 57 3E 29'],
-          ['Exit factory mode', 'FB 3A 63 7D 35 5A 27 40'],
+          ['Enter factory mode', 'AA BB CC DD EE FF 00 11'],
+          ['Exit factory mode', '11 00 FF EE DD CC BB AA'],
           ['Read parameter', '11 A2 02 <id_hi> <id_lo> 00 00 00'],
           ['Write parameter', '11 A1 04 <id_hi> <id_lo> <b0> <b1> 00'],
         ],
         replyTitle: 'Reply parsing (the easiest step to get wrong)',
         replyLines: [
-          'first frame  11 A2 05 00 03 17 39 06   → data starts at byte 6',
-          'continuation 32 A2 31 34 33 33 30 39   → data starts at byte 2',
+          'first frame  11 A2 05 00 03 A1 34 12   → data starts at byte 6',
+          'continuation 32 A2 32 35 30 31 30 31   → data starts at byte 2',
         ],
         replyNote: 'len = 3 + data length; the first frame carries seq and the parameter id, the continuation frame does not.',
         caseNote:
-          'On the bench: read 3906 → write 3907 → read back 3907; the part number followed to 27141848 (the ECU derives it from the vehicle type). Standard UDS 22 F1CB returns the same part number, which cross-checks the private channel.',
+          'Illustrative run: read 3412 → write 3413 → read back 3413; the part number followed to 20250202 (the ECU derives it from the vehicle type). Standard UDS 22 F1CB returns the same part number, which cross-checks the private channel.',
         scriptsTitle: 'Scripts shipped with the plugin',
         scriptsHead: ['Script', 'Purpose'],
         scripts: [

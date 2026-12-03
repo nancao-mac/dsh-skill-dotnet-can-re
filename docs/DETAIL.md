@@ -36,7 +36,7 @@ OEM 诊断工具常常只给一个 EXE：私有 CAN 通道、专有参数号、�
 |---|---|
 | `SKILL.md` | 四步流程、5 条不许再踩的坑、脚本清单 |
 | `references/method.md` | 判定、定位技巧、帧复原、交叉验证、排错表、移植检查表 |
-| `references/factory-channel-case.md` | OEM 工厂通道完整复盘（握手帧、`0x0317`/`0x0312`、多帧应答、实机验证） |
+| `references/factory-channel-case.md` | OEM 工厂通道完整复盘（握手帧、`0x03A1`/`0x03A2`、多帧应答、实机验证） |
 | `scripts/dotnet_us_strings.py` | 导出 .NET `#US` 字符串堆 |
 | `scripts/dotnet_strings.py` | 同上 + `#Strings` 标识符堆 |
 | `scripts/il_dump.ps1` | IL 反汇编（PowerShell + 反射） |

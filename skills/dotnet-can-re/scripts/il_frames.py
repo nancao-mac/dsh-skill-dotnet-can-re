@@ -10,7 +10,7 @@ The OEM tool fills ``TPCANMsg.DATA`` like this:
     stelem.i1
 
 Replaying those stores per method recovers every frame the tool can send — which
-is how the undocumented 0x77A read/write protocol was reconstructed.
+is how the undocumented 0x700 read/write protocol was reconstructed.
 """
 
 from __future__ import annotations

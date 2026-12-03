@@ -70,9 +70,9 @@ stelem.i1
 
 ```
 === Form1::FacDiag_ReadData_Send
-    [5]  11 A2 02 03 17
+    [5]  11 A2 02 03 A1
 === Form1::btnEnterFacDiag_Click
-    [8]  FA 45 39 52 72 57 3E 29
+    [8]  AA BB CC DD EE FF 00 11
 ```
 
 **帧长不足 8 字节是正常的**：`DATA` 是预清零的 8 字节数组，脚本只记录被显式赋值的下标。
@@ -94,7 +94,7 @@ python scripts\trc_uds_decode.py trace.trc --did F1CB
 私有通道（非 ISO-TP）的帧不会被这段脚本识别，用 `Select-String` 在 `.trc` 里直接搜字节：
 
 ```powershell
-Select-String -Path trace.trc -Pattern "11 A2 02 03 17" | Select-Object -First 5
+Select-String -Path trace.trc -Pattern "11 A2 02 03 A1" | Select-Object -First 5
 ```
 
 真机日志与逆向结果对不上时，优先怀疑：

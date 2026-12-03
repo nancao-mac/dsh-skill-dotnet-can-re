@@ -52,7 +52,7 @@ python scripts\il_frames.py il.txt > frames.txt
 
 - `skills/dotnet-can-re/SKILL.md` —— 技能入口：四步流程 + 五条易踩的坑
 - `skills/dotnet-can-re/references/method.md` —— 判定、定位技巧、帧复原、排错表、移植检查表
-- `skills/dotnet-can-re/references/factory-channel-case.md` —— 某 OEM 工具的工厂通道完整复盘（进入/退出握手、`0x0317` 车辆类型、`0x0312` 零件号、多帧应答解析、实机验证）
+- `skills/dotnet-can-re/references/factory-channel-case.md` —— 某 OEM 工具的工厂通道完整复盘（进入/退出握手、`0x03A1` 车辆类型、`0x03A2` 零件号、多帧应答解析、实机验证）
 - `index.js` —— Host 半：把技能注册进 Harness 的 skill registry
 - `client.js` —— Client 半：侧边栏页面
 
