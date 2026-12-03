@@ -1,6 +1,6 @@
 # CAN 工具逆向
 
-给 DeepSeek Harness 增加一个技能 **`dotnet-can-re`** 和一个侧栏页面 —— 把只有 EXE、没有协议文档的 .NET 诊断工具（某 OEM `VendorTool`、车厂 UDS 上位机等）还原成可实现的 CAN 帧规格，再移植进自家工具。
+给 DeepSeek Harness 增加一个技能 **`dotnet-can-re`** 和一个侧栏页面 —— 把只有 EXE、没有协议文档的 .NET 诊断工具（如某 OEM 诊断工具、车厂 UDS 上位机等）还原成可实现的 CAN 帧规格，再移植进自家工具。
 
 ## 界面入口
 
