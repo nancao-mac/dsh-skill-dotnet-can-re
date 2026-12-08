@@ -41,18 +41,26 @@ Issue：<https://github.com/polang233/dsh-plugin-index/issues/966>
 `0x34–0x37`、`0x27`、工厂模式握手、`0x14`；页面徽章写着「不含写入与工厂模式」。
 `.trc` 解码器也一并只读化：服务表只留 `0x10/0x19/0x22/0x3E`，写请求只计入 skipped，不输出服务名。
 
-**已做的复核**（本地安装态，非只看代码）
+**已发布，并从 npm 实际安装验证**（不是只看打包产物）
 
 ```
-$ plugin_manager install_bundle
-stage: enable   enabled: true   application: applied
-+ dsh-skill-dotnet-can-readonly 1.0.0
+$ npm view dsh-skill-dotnet-can-readonly version dist.fileCount dist.unpackedSize license
+version = '1.0.0'
+dist.fileCount = 22
+dist.unpackedSize = 107842
+license = 'MIT'
 
-$ 技能目录 → dotnet-can-readonly，可被 skill 工具加载，references/ 路径解析正确
-$ 与完整包同时安装：两条依赖、两个 Loader 行、两个侧栏入口，互不覆盖
-$ 只读面扫描：运行期 15 个文件，0 处握手帧字节 / 写服务码
-$ npm pack --dry-run：22 个文件，无 __pycache__、无本地路径
+$ npm i dsh-skill-dotnet-can-readonly@1.0.0
+added 1 package in 2s
+# 22 个文件，与仓库副本逐字节一致（SHA256 对比，0 处差异）
 ```
+
+安装后再确认：
+
+- 技能 `dotnet-can-readonly` 可被 `skill` 工具加载，`references/` 路径解析正确；
+- 与完整包**同时安装**：两条依赖、两个 Loader 行、两个侧栏入口，互不覆盖；
+- 只读面扫描：运行期 15 个文件，0 处握手帧字节 / 写服务码；
+- `node --check` 与无头渲染断言全过，中英双语页面均渲染正常。
 
 **关于原包**
 
