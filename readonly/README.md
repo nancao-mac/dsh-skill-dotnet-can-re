@@ -36,7 +36,7 @@ dsh plugin add dsh-skill-dotnet-can-readonly
 
 或在 **Plugins** 页安装本包。装好后：
 
-- 左侧栏多一个 **CAN 只读分析** 入口（README 与中英文案随 locale 切换）；
+- 左侧栏多一个 **CAN 只读分析** 入口（标题与页面文案随界面语言切换）；
 - 技能 `dotnet-can-readonly` 可被 `skill` 工具发现，也可用 `/dotnet-can-readonly` 显式调用。
 
 只取技能、不装插件也可以：把 `skills/dotnet-can-readonly/` 复制到 `.dsh/skills/`、`.agents/skills/` 或 `~/.dsh/skills/`（这条路没有侧栏页面）。
