@@ -1,0 +1,9 @@
+# dsh-skill-dotnet-can-readonly — bundle patch
+#
+# One Host row that registers the bundled read-only skill through
+# `ctx.skills.register()`. The row names this package, so no path or environment
+# variable is involved: the plugin resolves its own `skills/` directory from
+# `import.meta.url`.
+- insert:
+    - id: dsh-skill-dotnet-can-readonly
+      name: 'dsh-skill-dotnet-can-readonly'

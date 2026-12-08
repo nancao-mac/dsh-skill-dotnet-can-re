@@ -1,0 +1,63 @@
+{
+  "name": "dsh-skill-dotnet-can-readonly",
+  "version": "1.0.0",
+  "description": "Read-only .NET CAN/UDS analysis: turn an OEM diagnostic EXE into implementable read frames, parameter tables and reply-parsing rules. No write services, no security access, no factory-mode operations.",
+  "type": "module",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nancao-mac/dsh-skill-dotnet-can-re.git",
+    "directory": "readonly"
+  },
+  "homepage": "https://github.com/nancao-mac/dsh-skill-dotnet-can-re#readme",
+  "bugs": {
+    "url": "https://github.com/nancao-mac/dsh-skill-dotnet-can-re/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "reverse-engineering",
+    "can",
+    "uds",
+    "dotnet",
+    "read-only"
+  ],
+  "license": "MIT"
+}

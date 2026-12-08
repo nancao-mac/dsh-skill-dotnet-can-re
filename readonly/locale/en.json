@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CAN read-only analysis",
+    "description": "Adds a CAN read-only analysis page to the sidebar and ships the matching skill: turn a .NET OEM diagnostic EXE into implementable read frames, parameter tables and reply-parsing rules (string recon, IL dump, read-frame rebuild), cross-checked against .trc captures. No write services, security access or factory-mode operations."
+  }
+}
