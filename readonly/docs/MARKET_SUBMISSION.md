@@ -40,7 +40,7 @@ dsh-skill-dotnet-can-readonly
 ## 补充信息 / Additional details
 
 ```
-- npm：dsh-skill-dotnet-can-readonly@1.0.0（MIT）
+- npm：dsh-skill-dotnet-can-readonly@1.0.1（MIT）
 - 源码目录：https://github.com/nancao-mac/dsh-skill-dotnet-can-re/tree/main/readonly
 - Logo：包内 icon.svg（原创）
 - 建议分类：Skills（技能）
@@ -62,7 +62,7 @@ dsh-skill-dotnet-can-readonly
 | 项 | 状态 |
 |---|---|
 | 公开源码目录 | ✅ `readonly/`（main 分支） |
-| 可安装的 npm 版本 | ✅ `dsh-skill-dotnet-can-readonly@1.0.0`（MIT，22 个文件） |
+| 可安装的 npm 版本 | ✅ `dsh-skill-dotnet-can-readonly@1.0.1`（MIT，24 个文件） |
 | 明确许可证 | ✅ MIT（含 LICENSE） |
 | 自有 Logo | ✅ icon.svg |
 | 描述完整（中英） | ✅ locale/zh.json + locale/en.json + README |

@@ -53,6 +53,13 @@ python scripts\trc_uds_decode.py trace.trc --did F1CB
 
 脚本在 `skills/dotnet-can-readonly/scripts/`，依赖 Python 3 与 Windows PowerShell 5.1（Win10/11 自带）。
 
+包内 `tools/` 另带两条自检脚本，装好后可直接跑：
+
+```powershell
+python tools\validate_bundle.py    # 清单、patch、locale、技能、图标是否自洽
+python tools\review_readonly.py    # 运行期文件里有没有混入写服务码或握手帧
+```
+
 ## 兼容性
 
 - `engines.dsh`: `>=0.2.2-rc.5`

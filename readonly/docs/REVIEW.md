@@ -253,3 +253,17 @@ added 1 package, and audited 2 packages in 2s
 `tools/` 是开发期校验脚本，**不随 npm 包发布**；要复跑请用仓库里的
 `readonly/tools/validate_bundle.py` 与 `readonly/tools/review_readonly.py`。
 
+## 9. 1.0.1（2026-12-09）
+
+1.0.0 发布后留下的两处收尾，不改功能面：
+
+| 改动 | 说明 |
+|---|---|
+| README 措辞 | 「README 与中英文案随 locale 切换」→「标题与页面文案随界面语言切换」 |
+| `tools/` 纳入 `files` | 两个自检脚本随包发布，第 8 节引用的命令安装后即可复跑 |
+
+技能内容、侧栏页面、脚本与只读边界与 1.0.0 完全一致；文件数 22 → 24
+（多出 `tools/validate_bundle.py`、`tools/review_readonly.py`）。
+
+发布后核对：`npm view dsh-skill-dotnet-can-readonly dist.fileCount` 应为 24。
+

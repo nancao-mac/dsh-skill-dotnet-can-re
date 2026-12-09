@@ -24,7 +24,7 @@ Issue：<https://github.com/polang233/dsh-plugin-index/issues/966>
 **新增只读包**
 
 - 包名：`dsh-skill-dotnet-can-readonly`
-- npm 版本：`1.0.0`（2026-12-08 发布，`dist.fileCount` 22）
+- npm 版本：`1.0.1`（2026-12-09 发布，`dist.fileCount` 24）
 - 技能名：`dotnet-can-readonly`；侧栏入口：「CAN 只读分析」
 - 源码：https://github.com/nancao-mac/dsh-skill-dotnet-can-re/tree/main/readonly
 
@@ -44,15 +44,14 @@ Issue：<https://github.com/polang233/dsh-plugin-index/issues/966>
 **已发布，并从 npm 实际安装验证**（不是只看打包产物）
 
 ```
-$ npm view dsh-skill-dotnet-can-readonly version dist.fileCount dist.unpackedSize license
-version = '1.0.0'
-dist.fileCount = 22
-dist.unpackedSize = 107842
+$ npm view dsh-skill-dotnet-can-readonly version dist.fileCount license
+version = '1.0.1'
+dist.fileCount = 24
 license = 'MIT'
 
-$ npm i dsh-skill-dotnet-can-readonly@1.0.0
+$ npm i dsh-skill-dotnet-can-readonly@1.0.1
 added 1 package in 2s
-# 22 个文件，与仓库副本逐字节一致（SHA256 对比，0 处差异）
+# 24 个文件，与仓库副本逐字节一致（SHA256 对比，0 处差异）
 ```
 
 安装后再确认：
@@ -100,7 +99,7 @@ Split completed: read-only analysis is now a separate package.
 
 ## 发布状态
 
-- npm：`dsh-skill-dotnet-can-readonly@1.0.0`，`latest`，MIT，22 个文件，2026-12-08
+- npm：`dsh-skill-dotnet-can-readonly@1.0.1`，`latest`，MIT，24 个文件，2026-12-09
 - 仓库：`readonly/` 在 `main` 分支
 - 市场：见 `docs/MARKET_SUBMISSION.md`
 

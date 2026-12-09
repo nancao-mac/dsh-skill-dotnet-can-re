@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-dotnet-can-readonly",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read-only .NET CAN/UDS analysis: turn an OEM diagnostic EXE into implementable read frames, parameter tables and reply-parsing rules. No write services, no security access, no factory-mode operations.",
   "type": "module",
   "private": false,
@@ -21,7 +21,8 @@
     "locale/*.json",
     "docs",
     "icon.svg",
-    "skills"
+    "skills",
+    "tools"
   ],
   "repository": {
     "type": "git",
