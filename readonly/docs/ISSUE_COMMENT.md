@@ -76,11 +76,11 @@ added 1 package in 2s
 ````markdown
 Split completed: read-only analysis is now a separate package.
 
-- `dsh-skill-dotnet-can-readonly` — skill `dotnet-can-readonly`, sidebar page "CAN read-only analysis"
+- `dsh-skill-dotnet-can-readonly@1.0.1` (MIT, 24 packed files) — skill `dotnet-can-readonly`, sidebar page "CAN read-only analysis"
 - Kept: string/IL analysis, read-frame recovery, parameter table, reply parsing, `.trc` cross-check
 - Removed: write frames and write-retry/read-back, `0x27` security access, factory-mode handshake, factory case study
 - Scope table: `docs/SCOPE.md`; the boundary is stated in `SKILL.md`, the page badges and the `.trc` decoder (read services only)
-- Verified installed: `application: applied`, skill loads, coexists with `dsh-skill-dotnet-can-re`, 0 forbidden patterns on the runtime surface, 22 packed files
+- Verified from the registry: installed `@1.0.1` with 24 files byte-identical to the repo, `node --check` and headless render pass, coexists with `dsh-skill-dotnet-can-re`, 0 forbidden patterns on the runtime surface
 
 `dsh-skill-dotnet-can-re` stays as the full variant and is unchanged. If the index only accepts read-only capability, please list `dsh-skill-dotnet-can-readonly` alone.
 ````
