@@ -267,3 +267,18 @@ added 1 package, and audited 2 packages in 2s
 
 发布后核对：`npm view dsh-skill-dotnet-can-readonly dist.fileCount` 应为 24。
 
+**发布结果（2026-12-09）**
+
+```
+$ npm view dsh-skill-dotnet-can-readonly version dist.fileCount dist.unpackedSize license dist-tags.latest
+version = '1.0.1'
+dist.fileCount = 24
+dist.unpackedSize = 122027
+license = 'MIT'
+dist-tags.latest = '1.0.1'
+```
+
+从 registry 安装 `@1.0.1` 后核对：24 个文件与仓库副本逐字节一致（SHA256，0 处差异），
+`node --check` 两个 JS 文件通过、无头渲染断言全过，且包内 `tools/` 两个脚本在安装目录
+直接跑通（`validate_bundle.py`、`review_readonly.py` 均 `result: ok`）。
+
